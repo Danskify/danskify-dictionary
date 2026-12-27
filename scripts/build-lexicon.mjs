@@ -207,12 +207,18 @@ const builders = {
 }
 
 /** A prefixed verb inflects like its hand-checked base: "tilbyde" as "byde". */
-const PREFIX =
-  /^(af|an|be|for|fore|fra|gen|ind|med|mod|om|op|over|på|til|ud|und|under)(?<base>.+)$/
+/** Longest first, so that "foretrække" is "fore" + "trække". */
+const PREFIXES =
+  'under fore over gen for fra ind med mod und af an be om op på til ud'.split(
+    ' '
+  )
 function fromBase(lemma) {
-  const { base } = PREFIX.exec(lemma)?.groups ?? {}
-  if (!base || !isAdded('verbs', base)) return null
-  const prefix = lemma.slice(0, -base.length)
+  const prefix = PREFIXES.find(
+    (start) =>
+      lemma.startsWith(start) && isAdded('verbs', lemma.slice(start.length))
+  )
+  if (!prefix) return null
+  const base = lemma.slice(prefix.length)
   return additions.verbs[base].map((form) => (form ? prefix + form : ''))
 }
 
