@@ -140,7 +140,9 @@ function nounForms(lemma, forms) {
   // Nouns in "e" are common gender with few exceptions, and their "-et" form
   // is often the participle of a verb ("fange", "fanget").
   let definite = common ?? neuter ?? ''
-  if (common && neuter) {
+  // Berries are neuter: "jordbærret".
+  if (common && neuter && lemma.endsWith('bær')) definite = neuter
+  else if (common && neuter) {
     if (endsInE) definite = NEUTER_E.test(lemma) ? neuter : common
     else definite = clearlyMoreCommon(common, neuter)
   }
@@ -161,21 +163,25 @@ function nounForms(lemma, forms) {
 function verbForms(lemma, forms) {
   const stem = lemma.replace(/e$/, '')
   const all = stems(stem)
-  return [
-    firstKnown(forms, [`${lemma}r`]) ?? '',
+  const past =
     firstKnown(forms, [
       ...all.map((s) => `${s}ede`),
       ...all.map((s) => `${s}te`),
       `${lemma}de`
-    ]) ?? '',
-    firstKnown(forms, [
-      ...all.map((s) => `${s}et`),
-      ...all.map((s) => `${s}t`)
     ]) ?? ''
-  ]
+  // A past in "-te" goes with a participle in "-t": "førte", "ført".
+  const short = all.map((s) => `${s}t`)
+  const long = all.map((s) => `${s}et`)
+  const participle = firstKnown(
+    forms,
+    all.some((s) => past === `${s}te`) ? short : [...long, ...short]
+  )
+  return [firstKnown(forms, [`${lemma}r`]) ?? '', past, participle ?? '']
 }
 
 function adjectiveForms(lemma, forms) {
+  // "bange" and "stille" never take an ending.
+  if (lemma.endsWith('e')) return [lemma, lemma]
   const all = stems(lemma)
   // An adjective in "t" takes no second one: "et tæt net".
   // Nor do those in "sk": "et dansk hus".
