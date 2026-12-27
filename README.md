@@ -24,7 +24,7 @@ As a result, this dataset represents a **curated derivative work** of the Wiktio
 
 ## Word forms and frequencies
 
-Since 2.1.0 the package also holds Danish word forms and Danish and English word
+Since 2.1.0 the package also holds Danish word forms and Danish word
 frequencies. The Danskify extension downloads these files when it is installed.
 Every file, its source and its licence are listed in [LICENSES.md](LICENSES.md).
 
@@ -75,7 +75,7 @@ Data derived from:
 Compiled by [User: Matthias Buchmeier](https://en.wiktionary.org/wiki/User:Matthias_Buchmeier) and contributors  
 Version 20200401
 
-Licensed under the [Creative Commons Attribution–ShareAlike 3.0 Unported License (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/).
+The Wiktionary data (`data.json`) is licensed under the [Creative Commons Attribution–ShareAlike 3.0 Unported License (CC BY-SA 3.0)](https://creativecommons.org/licenses/by-sa/3.0/).
 
 © 2002–2020 Wiktionary contributors  
 © 2025 Danskify contributors (data cleaning, filtering, and JSON conversion)
@@ -83,6 +83,8 @@ Licensed under the [Creative Commons Attribution–ShareAlike 3.0 Unported Licen
 This dataset was **heavily curated and transformed** from the original Wiktionary export. See the **Data processing and enhancements** section above for details on data processing and curation. These modifications aim to improve translation quality and consistency while preserving the open-data spirit of the original work.
 
 This derivative dataset is distributed under the same CC BY-SA 3.0 license.
+The other files in the package have their own licences, including MPL 1.1 and
+CC BY-SA 4.0: see [LICENSES.md](LICENSES.md).
 
 This package was created for and is used by [Danskify.com](https://danskify.com).
 No endorsement by Wiktionary or the Wikimedia Foundation is implied.
@@ -90,7 +92,7 @@ No endorsement by Wiktionary or the Wikimedia Foundation is implied.
 ## License selection
 
 The original Wiktionary dataset was dual-licensed under CC BY-SA 3.0 or the GNU Free Documentation License.  
-This derivative package intentionally adopts **CC BY-SA 3.0 Unported only**, as allowed by the “or alternatively” clause.
+For `data.json`, this derivative package intentionally adopts **CC BY-SA 3.0 Unported only**, as allowed by the “or alternatively” clause.
 
 ---
 

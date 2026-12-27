@@ -17,10 +17,6 @@ const SOURCES = {
   danish: [
     'https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/da/da_50k.txt',
     '6a83e4deb5e38d873b1ccfb4be4fb25903878c07c8522af708027ac8b540c6b1'
-  ],
-  english: [
-    'https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_50k.txt',
-    '5351ff405b1126ef555791dd4d9798a48e3e9a501a9fc481a9da957752cfb458'
   ]
 }
 
@@ -39,7 +35,6 @@ const write = (name, data) =>
 
 const unimorph = await download(SOURCES.unimorph)
 const danish = await download(SOURCES.danish)
-const english = await download(SOURCES.english)
 
 /** Position of each UniMorph tag in the output arrays. */
 const SLOTS = {
@@ -102,9 +97,12 @@ function readWordForms() {
  */
 function stems(lemma) {
   const list = [lemma]
-  if (/[bdfglmnprst]$/.test(lemma)) list.push(lemma + lemma.at(-1))
-  const syncope = /^(?<head>.+?)(?<double>(?<c>.)\k<c>?)e(?<end>[lnr])$/.exec(lemma)
-  if (syncope) list.push(syncope.groups.head + syncope.groups.c + syncope.groups.end)
+  if (/[bdfgklmnprst]$/.test(lemma)) list.push(lemma + lemma.at(-1))
+  const syncope = /^(?<head>.+?)(?<double>(?<c>.)\k<c>?)e(?<end>[lnr])$/.exec(
+    lemma
+  )
+  if (syncope)
+    list.push(syncope.groups.head + syncope.groups.c + syncope.groups.end)
   return list
 }
 
@@ -122,6 +120,10 @@ function clearlyMoreCommon(first, second) {
   return two * 5 <= one ? second : ''
 }
 
+/** Neuter nouns ending in "e", also as the last part of a compound. */
+const NEUTER_E =
+  /(arbejde|billede|bytte|bælte|dække|emne|gilde|hjerte|hjørne|hæfte|klæde|løfte|menneske|minde|mærke|møde|område|rige|sigte|skifte|skøde|spænde|studie|stykke|sæde|tæppe|vidne|værelse|æble|øje|ønske)$/
+
 function nounForms(lemma, forms) {
   const all = stems(lemma)
   const endsInE = lemma.endsWith('e')
@@ -135,10 +137,13 @@ function nounForms(lemma, forms) {
   )
   // With both endings listed ("skolen", "skolet"), one of them is usually a
   // verb form: take the one far more common in text, or neither.
-  const definite =
-    common && neuter
-      ? clearlyMoreCommon(common, neuter)
-      : (common ?? neuter ?? '')
+  // Nouns in "e" are common gender with few exceptions, and their "-et" form
+  // is often the participle of a verb ("fange", "fanget").
+  let definite = common ?? neuter ?? ''
+  if (common && neuter) {
+    if (endsInE) definite = NEUTER_E.test(lemma) ? neuter : common
+    else definite = clearlyMoreCommon(common, neuter)
+  }
 
   const definitePlural =
     firstKnown(
@@ -172,11 +177,26 @@ function verbForms(lemma, forms) {
 
 function adjectiveForms(lemma, forms) {
   const all = stems(lemma)
-  return [
-    firstKnown(forms, [`${lemma}t`]) ?? lemma,
-    firstKnown(forms, [...all.slice(1).map((s) => `${s}e`), `${lemma}e`]) ?? lemma
-  ]
+  // An adjective in "t" takes no second one: "et tæt net".
+  // Nor do those in "sk": "et dansk hus".
+  const neuter = /(t|sk)$/.test(lemma)
+    ? lemma
+    : firstKnown(forms, [`${lemma}t`])
+  const plural = firstKnown(forms, [
+    ...all.slice(1).map((s) => `${s}e`),
+    `${lemma}e`,
+    // "udviklet" becomes "udviklede".
+    ...(lemma.endsWith('et') ? [`${lemma.slice(0, -2)}ede`] : [])
+  ])
+  // Left empty when unknown, so that no ending is made up. Adjectives that
+  // already end in a vowel stay as they are.
+  const unchanged = /[aeiouy]$/.test(lemma) ? lemma : ''
+  return [neuter ?? unchanged, plural ?? unchanged]
 }
+
+/** Hand-checked words are left out of the generated files. */
+const additions = JSON.parse(readFileSync('additions/forms.json', 'utf8'))
+const isAdded = (kind, lemma) => Object.hasOwn(additions[kind] ?? {}, lemma)
 
 const dictionary = JSON.parse(readFileSync('data/data-clean.json', 'utf8'))
 const wordForms = readWordForms()
@@ -193,7 +213,7 @@ for (const entry of dictionary) {
   // Only the verb of "se på" and the last word of a compound noun inflect.
   const lemma = kind === 'verbs' ? entry.dansk.split(' ')[0] : entry.dansk
   const forms = wordForms.get(lemma)
-  if (!forms) continue
+  if (!forms || isAdded(kind, lemma)) continue
   const built = build(lemma, forms)
   if (built.some(Boolean)) paradigms[kind][lemma] = built
 }
@@ -205,6 +225,7 @@ for (const line of unimorph) {
   const slot = SLOTS[tag]
   if (!slot) continue
   const [kind, index] = slot
+  if (isAdded(kind, lemma)) continue
   labelled[kind][lemma] ??= Array.from({ length: SIZES[kind] }, () => '')
   labelled[kind][lemma][index] ||= form
 }
@@ -216,17 +237,4 @@ const words = new Set(
 write(
   'frequency-da',
   Object.fromEntries([...ranks].filter(([word]) => words.has(word)))
-)
-
-// Zipf scale: log10 of how often a word occurs per billion words.
-const counts = english.map((line) => line.split(' '))
-const total = counts.reduce((sum, [, count]) => sum + Number(count), 0)
-write(
-  'frequency-en',
-  Object.fromEntries(
-    counts.map(([word, count]) => [
-      word,
-      Number(Math.log10((Number(count) / total) * 1e9).toFixed(3))
-    ])
-  )
 )
