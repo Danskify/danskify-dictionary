@@ -189,8 +189,8 @@ function adjectiveForms(lemma, forms) {
     ...(lemma.endsWith('et') ? [`${lemma.slice(0, -2)}ede`] : [])
   ])
   // Left empty when unknown, so that no ending is made up. Adjectives that
-  // already end in a vowel stay as they are.
-  const unchanged = /[aeiouy]$/.test(lemma) ? lemma : ''
+  // end in "e" or "a" stay as they are.
+  const unchanged = /[ae]$/.test(lemma) ? lemma : ''
   return [neuter ?? unchanged, plural ?? unchanged]
 }
 
@@ -206,6 +206,16 @@ const builders = {
   adjective: ['adjectives', adjectiveForms]
 }
 
+/** A prefixed verb inflects like its hand-checked base: "tilbyde" as "byde". */
+const PREFIX =
+  /^(af|an|be|for|fore|fra|gen|ind|med|mod|om|op|over|på|til|ud|und|under)(?<base>.+)$/
+function fromBase(lemma) {
+  const { base } = PREFIX.exec(lemma)?.groups ?? {}
+  if (!base || !isAdded('verbs', base)) return null
+  const prefix = lemma.slice(0, -base.length)
+  return additions.verbs[base].map((form) => (form ? prefix + form : ''))
+}
+
 const paradigms = { nouns: {}, verbs: {}, adjectives: {} }
 for (const entry of dictionary) {
   const [kind, build] = builders[entry.form] ?? []
@@ -214,11 +224,12 @@ for (const entry of dictionary) {
   const lemma = kind === 'verbs' ? entry.dansk.split(' ')[0] : entry.dansk
   const forms = wordForms.get(lemma)
   if (!forms || isAdded(kind, lemma)) continue
-  const built = build(lemma, forms)
+  const derived = kind === 'verbs' ? fromBase(lemma) : null
+  const built = derived
+    ? [build(lemma, forms)[0], derived[1], derived[2]]
+    : build(lemma, forms)
   if (built.some(Boolean)) paradigms[kind][lemma] = built
 }
-write('forms-stavekontrolden', paradigms)
-
 const labelled = { nouns: {}, verbs: {}, adjectives: {} }
 for (const line of unimorph) {
   const [lemma, form, tag] = line.trim().split('\t')
@@ -230,6 +241,19 @@ for (const line of unimorph) {
   labelled[kind][lemma][index] ||= form
 }
 write('forms-unimorph', labelled)
+
+// A guess that a labelled form contradicts is not published.
+for (const [kind, table] of Object.entries(paradigms)) {
+  for (const [lemma, forms] of Object.entries(table)) {
+    const known = labelled[kind][lemma]
+    if (!known) continue
+    table[lemma] = forms.map((form, i) =>
+      known[i] && known[i] !== form ? '' : form
+    )
+    if (!table[lemma].some(Boolean)) delete table[lemma]
+  }
+}
+write('forms-stavekontrolden', paradigms)
 
 const words = new Set(
   dictionary.flatMap((entry) => entry.dansk.toLowerCase().split(' '))
