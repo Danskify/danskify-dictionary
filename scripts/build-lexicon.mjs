@@ -122,7 +122,7 @@ function clearlyMoreCommon(first, second) {
 
 /** Neuter nouns ending in "e", also as the last part of a compound. */
 const NEUTER_E =
-  /(arbejde|billede|bytte|bælte|dække|emne|gilde|hjerte|hjørne|hæfte|klæde|løfte|menneske|minde|mærke|møde|område|rige|sigte|skifte|skøde|spænde|studie|stykke|sæde|tæppe|vidne|værelse|æble|øje|ønske)$/
+  /(arbejde|billede|brænde|bytte|bælte|dække|emne|gilde|hjerte|hjørne|hæfte|klæde|løfte|menneske|minde|mærke|møde|område|rige|sigte|skifte|skøde|spænde|studie|stykke|sæde|tæppe|vidne|værelse|æble|øje|ønske)$/
 
 function nounForms(lemma, forms) {
   const all = stems(lemma)
@@ -189,8 +189,8 @@ function adjectiveForms(lemma, forms) {
     ...(lemma.endsWith('et') ? [`${lemma.slice(0, -2)}ede`] : [])
   ])
   // Left empty when unknown, so that no ending is made up. Adjectives that
-  // end in "e" or "a" stay as they are.
-  const unchanged = /[ae]$/.test(lemma) ? lemma : ''
+  // end in "e", "a" or "å" stay as they are.
+  const unchanged = /[aeå]$/.test(lemma) ? lemma : ''
   return [neuter ?? unchanged, plural ?? unchanged]
 }
 

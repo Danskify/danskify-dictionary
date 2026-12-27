@@ -34,6 +34,11 @@
     "spil": ["spillet", "spil", "spillene"]
   },
   "verbs": {
+    "forlade": ["", "forlod", "forladt"],
+    "overlade": ["", "overlod", "overladt"],
+    "tillade": ["", "tillod", "tilladt"],
+    "undlade": ["", "undlod", "undladt"],
+    "undvære": ["", "undværede", "undværet"],
     "gå": ["", "gik", "gået"],
     "sige": ["", "sagde", "sagt"],
     "komme": ["", "kom", "kommet"],
@@ -154,6 +159,8 @@
     "pibe": ["", "peb", "pebet"]
   },
   "adjectives": {
+    "tjenlig": ["tjenligt", "tjenlige"],
+    "tjenstlig": ["tjenstligt", "tjenstlige"],
     "lille": ["lille", "små"]
   }
 }
