@@ -22,6 +22,15 @@ Processing steps include:
 
 As a result, this dataset represents a **curated derivative work** of the Wiktionary material, not an official subset or mirror.
 
+## Word forms and frequencies
+
+Since 2.1.0 the package also holds Danish word forms and Danish and English word
+frequencies. The Danskify extension downloads these files when it is installed.
+Every file, its source and its licence are listed in [LICENSES.md](LICENSES.md).
+
+- Add or correct a word form by hand in `additions/forms.json`.
+- `yarn build:lexicon` rebuilds the files in `lexicon/` from their sources.
+
 ## Regenerating the dataset
 
 To rebuild the dataset from the original text source:

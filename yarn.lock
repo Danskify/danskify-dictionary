@@ -44,6 +44,7 @@ __metadata:
     "@typescript-eslint/parser": "npm:8.17.0"
     "@xenova/transformers": "npm:^2.17.2"
     cheerio: "npm:^1.1.2"
+    dictionary-da: "npm:^6.0.0"
     dotenv: "npm:^17.2.3"
     eslint: "npm:9.16.0"
     eslint-config-prettier: "npm:9.1.0"
@@ -1623,6 +1624,13 @@ __metadata:
   version: 2.1.2
   resolution: "detect-libc@npm:2.1.2"
   checksum: 10c0/acc675c29a5649fa1fb6e255f993b8ee829e510b6b56b0910666949c80c364738833417d0edb5f90e4e46be17228b0f2b66a010513984e18b15deeeac49369c4
+  languageName: node
+  linkType: hard
+
+"dictionary-da@npm:^6.0.0":
+  version: 6.0.0
+  resolution: "dictionary-da@npm:6.0.0"
+  checksum: 10c0/879792fb5617619e913141a46e60655f3ba1488c5945099943f81ce90a74cd344fe98e8e3fcda26c97377aa4046e04c37da7c6e87a8c45b46cea6d527d5d8bfd
   languageName: node
   linkType: hard
 
