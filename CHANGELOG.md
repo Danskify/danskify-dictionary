@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-28
+
+### Fixed
+
+- "suggest" translated to "forslå" (to suffice) instead of "foreslå".
+- "major" (adjective) only had the legal sense "fuldmyndig"; added "stor".
+- Added the everyday sense where only a narrow or less common one was listed or
+  won: service, range, approach, rush, train, note, launch, health, prepare and
+  block.
+
 ## [2.0.0] - 2025-11-05
 
 ### Added
