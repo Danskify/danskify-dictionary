@@ -11,7 +11,7 @@ Each file has its own licence. Keep the credit with the file when you share it.
 | `frequency-da.json`          | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave, built from OpenSubtitles; filtered to the words in `data.json`                                                                                                         | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)                             |
 
 The source files used to build the word forms and frequencies are named in
-[`scripts/build-lexicon.mjs`](https://github.com/Danskify/danskify-dictionary/blob/ff03d9500c4e9aaa0882a5c6d08ed17f0285e595/scripts/build-lexicon.mjs).
+[`scripts/build-lexicon.mjs`](https://github.com/Danskify/danskify-dictionary/blob/29634594eb0b56c6078cf79785f91d74626c5f2f/scripts/build-lexicon.mjs).
 
 ## `forms-stavekontrolden.json` (MPL 1.1)
 
