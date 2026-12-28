@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "major" (adjective) only had the legal sense "fuldmyndig"; added "stor".
 - Added the everyday sense where only a narrow or less common one was listed or
   won: service, range, approach, rush, train, note, launch, health, prepare,
-  block, harbour, head, nose, top, holiday and table.
+  block, harbour/harbor, head, nose, top, holiday and table.
 
 ## [2.0.0] - 2025-11-05
 
