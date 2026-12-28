@@ -12296,6 +12296,13 @@
   },
   {
     "engelsk": "approach",
+    "dansk": "tilgang",
+    "form": "noun",
+    "extraUsageContext": "a way of dealing with something",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "approach",
     "dansk": "indflyvning",
     "form": "noun",
     "extraUsageContext": "the way a plane comes in to land at an airport",
@@ -27105,6 +27112,13 @@
     "dansk": "snestorm",
     "form": "noun",
     "extraUsageContext": "severe snowstorm",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "block",
+    "dansk": "blok",
+    "form": "noun",
+    "extraUsageContext": "a solid piece, or a large building",
     "wordCount": 1
   },
   {
@@ -107173,6 +107187,13 @@
   },
   {
     "engelsk": "harbor",
+    "dansk": "havn",
+    "form": "noun",
+    "extraUsageContext": "a sheltered place where ships moor",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "harbor",
     "dansk": "rede",
     "form": "noun",
     "extraUsageContext": "place of shelter",
@@ -108177,6 +108198,13 @@
     "engelsk": "head",
     "dansk": "hoved",
     "form": "noun",
+    "extraUsageContext": "the top part of a person or animal",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "head",
+    "dansk": "hoved",
+    "form": "noun",
     "extraUsageContext": "part of the body",
     "wordCount": 1
   },
@@ -108290,6 +108318,13 @@
     "dansk": "modvind",
     "form": "noun",
     "extraUsageContext": "wind that blows directly against the course of a vessel",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "health",
+    "dansk": "sundhed",
+    "form": "noun",
+    "extraUsageContext": "the condition of the body and mind",
     "wordCount": 1
   },
   {
@@ -111494,6 +111529,13 @@
     "form": "noun",
     "extraUsageContext": "tool",
     "wordCount": 2
+  },
+  {
+    "engelsk": "holiday",
+    "dansk": "ferie",
+    "form": "noun",
+    "extraUsageContext": "time off for leisure or travel",
+    "wordCount": 1
   },
   {
     "engelsk": "holiday",
@@ -128724,6 +128766,13 @@
   },
   {
     "engelsk": "launch",
+    "dansk": "lancere",
+    "form": "verb",
+    "extraUsageContext": "to introduce something new, such as a product",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "launch",
     "dansk": "søsætte",
     "form": "verb",
     "extraUsageContext": "cause to move or slide from the land into the water",
@@ -135771,6 +135820,13 @@
     "dansk": "major",
     "form": "noun",
     "extraUsageContext": "military rank",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "major",
+    "dansk": "stor",
+    "form": "adjective",
+    "extraUsageContext": "great in size, importance or degree",
     "wordCount": 1
   },
   {
@@ -150278,6 +150334,13 @@
     "engelsk": "nose",
     "dansk": "næse",
     "form": "noun",
+    "extraUsageContext": "the part of the face used to smell",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "nose",
+    "dansk": "næse",
+    "form": "noun",
     "extraUsageContext": "protuberance on the face",
     "notes": [
       "human",
@@ -150414,6 +150477,13 @@
     "form": "adverb",
     "extraUsageContext": "not",
     "wordCount": 3
+  },
+  {
+    "engelsk": "note",
+    "dansk": "notat",
+    "form": "noun",
+    "extraUsageContext": "a short written record or message",
+    "wordCount": 1
   },
   {
     "engelsk": "note",
@@ -167355,6 +167425,13 @@
   },
   {
     "engelsk": "prepare",
+    "dansk": "forberede",
+    "form": "verb",
+    "extraUsageContext": "to make ready",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "prepare",
     "dansk": "berede",
     "form": "verb",
     "extraUsageContext": "to make ready for a specific future purpose",
@@ -173000,6 +173077,13 @@
     "dansk": "ligegyldig",
     "form": "adjective",
     "extraUsageContext": "apropos of nothing",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "range",
+    "dansk": "udvalg",
+    "form": "noun",
+    "extraUsageContext": "a selection of different things",
     "wordCount": 1
   },
   {
@@ -181105,6 +181189,13 @@
     "dansk": "rural",
     "form": "adjective",
     "extraUsageContext": "pertaining to non-urban areas",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "rush",
+    "dansk": "hast",
+    "form": "noun",
+    "extraUsageContext": "rapid, urgent movement",
     "wordCount": 1
   },
   {
@@ -203014,7 +203105,7 @@
   },
   {
     "engelsk": "suggest",
-    "dansk": "forslå",
+    "dansk": "foreslå",
     "form": "verb",
     "extraUsageContext": "to recommend",
     "wordCount": 1
@@ -205609,6 +205700,13 @@
     "dansk": "faktura",
     "form": "verb",
     "extraUsageContext": "credit in a shop or bar",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "table",
+    "dansk": "bord",
+    "form": "noun",
+    "extraUsageContext": "a flat surface with legs",
     "wordCount": 1
   },
   {
@@ -213796,6 +213894,13 @@
   },
   {
     "engelsk": "top",
+    "dansk": "top",
+    "form": "noun",
+    "extraUsageContext": "the highest point of something",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "top",
     "dansk": "snurretop",
     "form": "noun",
     "extraUsageContext": "child’s spinning toy",
@@ -214871,6 +214976,13 @@
     "dansk": "anhænger",
     "form": "noun",
     "extraUsageContext": "vehicle towed behind another, used for carrying equipment",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "train",
+    "dansk": "tog",
+    "form": "noun",
+    "extraUsageContext": "a vehicle that runs on rails",
     "wordCount": 1
   },
   {
@@ -253299,6 +253411,13 @@
   },
   {
     "engelsk": "harbour",
+    "dansk": "havn",
+    "form": "noun",
+    "extraUsageContext": "a sheltered place where ships moor",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "harbour",
     "dansk": "rede",
     "form": "noun",
     "extraUsageContext": "harbor",
@@ -266424,6 +266543,13 @@
     "dansk": "serber",
     "form": "noun",
     "extraUsageContext": "Serb",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "service",
+    "dansk": "tjeneste",
+    "form": "noun",
+    "extraUsageContext": "an act of helping someone",
     "wordCount": 1
   },
   {
