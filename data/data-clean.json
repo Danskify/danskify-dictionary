@@ -108191,6 +108191,13 @@
     "engelsk": "head",
     "dansk": "hoved",
     "form": "noun",
+    "extraUsageContext": "the top part of a person or animal",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "head",
+    "dansk": "hoved",
+    "form": "noun",
     "extraUsageContext": "part of the body",
     "wordCount": 1
   },
@@ -111515,6 +111522,13 @@
     "form": "noun",
     "extraUsageContext": "tool",
     "wordCount": 2
+  },
+  {
+    "engelsk": "holiday",
+    "dansk": "ferie",
+    "form": "noun",
+    "extraUsageContext": "time off for leisure or travel",
+    "wordCount": 1
   },
   {
     "engelsk": "holiday",
@@ -150307,6 +150321,13 @@
     "dansk": "snuse",
     "form": "verb",
     "extraUsageContext": "to snoop",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "nose",
+    "dansk": "næse",
+    "form": "noun",
+    "extraUsageContext": "the part of the face used to smell",
     "wordCount": 1
   },
   {
@@ -205685,6 +205706,13 @@
     "engelsk": "table",
     "dansk": "bord",
     "form": "noun",
+    "extraUsageContext": "a flat surface with legs",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "table",
+    "dansk": "bord",
+    "form": "noun",
     "extraUsageContext": "item of furniture",
     "wordCount": 1
   },
@@ -213862,6 +213890,13 @@
     "dansk": "tandstikker",
     "form": "noun",
     "extraUsageContext": "stick for removing food residue from the area between the teeth",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "top",
+    "dansk": "top",
+    "form": "noun",
+    "extraUsageContext": "the highest point of something",
     "wordCount": 1
   },
   {
@@ -253372,6 +253407,13 @@
     "dansk": "Hansaen",
     "form": "properNoun",
     "extraUsageContext": "German commercial league",
+    "wordCount": 1
+  },
+  {
+    "engelsk": "harbour",
+    "dansk": "havn",
+    "form": "noun",
+    "extraUsageContext": "a sheltered place where ships moor",
     "wordCount": 1
   },
   {
